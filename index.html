@@ -249,7 +249,7 @@
  function reveal(){if(finished)return;finished=true;opening=false;v.pause();soundButton.hidden=true;setTimeout(()=>{gate.hidden=true;scene.hidden=false;void card.offsetWidth;card.style.opacity='1';},1000);setTimeout(()=>{card.style.opacity='0';document.getElementById('bwEntranceMist').hidden=false;clue.hidden=false;},3000);setTimeout(()=>{root.style.opacity='0';},7000);setTimeout(()=>root.remove(),9000);}
  v.addEventListener('ended',reveal);
  v.addEventListener('error',()=>{if(opening)reveal();});
- setTimeout(()=>{opening=true;document.getElementById('bwEntranceTitle').hidden=true;document.getElementById('bwEntranceSubtitle').hidden=true;v.muted=false;v.play().then(()=>{soundButton.hidden=true;}).catch(()=>{v.muted=true;soundButton.hidden=false;v.play().catch(reveal);});if(v.error)reveal();},5000);
+ setTimeout(()=>{opening=true;document.getElementById('bwEntranceTitle').hidden=true;document.getElementById('bwEntranceSubtitle').hidden=true;v.muted=false;v.playbackRate=4/3;v.play().then(()=>{soundButton.hidden=true;}).catch(()=>{v.muted=true;soundButton.hidden=false;v.play().catch(reveal);});if(v.error)reveal();},5000);
 })();
 </script>
 <!-- END BW INTRO CARD -->
